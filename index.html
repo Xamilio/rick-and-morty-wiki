@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мультивселенная Рика и Морти — Энциклопедия</title>
+  <meta name="description" content="Полная энциклопедия персонажей, локаций и эпизодов вселенной Рика и Морти — поиск, фильтры и детальные страницы." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Particle canvas background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo" id="logo-link">
+        <div class="portal-icon">
+          <div class="portal-ring ring-1"></div>
+          <div class="portal-ring ring-2"></div>
+          <div class="portal-ring ring-3"></div>
+          <div class="portal-core"></div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">Rick & Morty</span>
+          <span class="logo-sub">Multiverse Encyclopedia</span>
+        </div>
+      </a>
+      <nav class="nav-tabs" id="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="characters" id="tab-characters" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M2 21c0-4.4 4.5-8 10-8s10 3.6 10 8"/></svg>
+          Персонажи
+        </button>
+        <button class="nav-tab" data-tab="locations" id="tab-locations" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Локации
+        </button>
+        <button class="nav-tab" data-tab="episodes" id="tab-episodes" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Эпизоды
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Исследуй <span class="gradient-text">Мультивселенную</span></h1>
+      <p class="hero-subtitle">826 персонажей · 126 локаций · 51 эпизод</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ====== CHARACTERS TAB ====== -->
+    <section id="panel-characters" class="tab-panel active" role="tabpanel" aria-labelledby="tab-characters">
+
+      <!-- Search & Filters -->
+      <div class="controls-bar" id="characters-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" class="search-input" id="char-search" placeholder="Поиск персонажа..." autocomplete="off" />
+          <button class="search-clear" id="char-search-clear" aria-label="Очистить поиск">✕</button>
+        </div>
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="filter-status" class="filter-label">Статус</label>
+            <select class="filter-select" id="filter-status">
+              <option value="">Все</option>
+              <option value="alive">Живой</option>
+              <option value="dead">Мёртвый</option>
+              <option value="unknown">Неизвестно</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-gender" class="filter-label">Пол</label>
+            <select class="filter-select" id="filter-gender">
+              <option value="">Все</option>
+              <option value="male">Мужской</option>
+              <option value="female">Женский</option>
+              <option value="genderless">Бесполый</option>
+              <option value="unknown">Неизвестно</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-species" class="filter-label">Вид</label>
+            <select class="filter-select" id="filter-species">
+              <option value="">Все</option>
+              <option value="Human">Человек</option>
+              <option value="Alien">Инопланетянин</option>
+              <option value="Humanoid">Гуманоид</option>
+              <option value="Robot">Робот</option>
+              <option value="Animal">Животное</option>
+              <option value="Cronenberg">Кроненберг</option>
+              <option value="Mythological Creature">Мифическое существо</option>
+            </select>
+          </div>
+          <button class="reset-btn" id="char-reset-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Сбросить
+          </button>
+        </div>
+        <div class="results-info" id="chars-info"></div>
+      </div>
+
+      <div class="characters-grid" id="characters-grid" role="list"></div>
+
+      <div class="empty-state hidden" id="chars-empty">
+        <p class="empty-title">Персонажи не найдены</p>
+        <p class="empty-sub">Попробуйте изменить фильтры или поисковый запрос</p>
+      </div>
+
+      <div class="loading-state hidden" id="chars-loading">
+        <div class="portal-loader">
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+        </div>
+        <p class="loading-text">Открываем портал...</p>
+      </div>
+
+      <div class="load-more-wrap" id="chars-load-more-wrap">
+        <button class="load-more-btn hidden" id="chars-load-more">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Загрузить ещё
+        </button>
+      </div>
+    </section>
+
+    <section id="panel-locations" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-locations">
+
+      <div class="controls-bar" id="locations-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" class="search-input" id="loc-search" placeholder="Поиск локации..." autocomplete="off" />
+          <button class="search-clear" id="loc-search-clear" aria-label="Очистить поиск">✕</button>
+        </div>
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="filter-loc-type" class="filter-label">Тип</label>
+            <select class="filter-select" id="filter-loc-type">
+              <option value="">Все</option>
+              <option value="Planet">Планета</option>
+              <option value="Space station">Космическая станция</option>
+              <option value="Microverse">Микровселенная</option>
+              <option value="TV">Телевизор</option>
+              <option value="Dream">Сон</option>
+              <option value="Cluster">Кластер</option>
+            </select>
+          </div>
+          <button class="reset-btn" id="loc-reset-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Сбросить
+          </button>
+        </div>
+        <div class="results-info" id="locs-info"></div>
+      </div>
+
+      <div class="locations-grid" id="locations-grid" role="list"></div>
+      <div class="empty-state hidden" id="locs-empty">
+        <div class="empty-icon">🌌</div>
+        <p class="empty-title">Локации не найдены</p>
+        <p class="empty-sub">Попробуйте другой поисковый запрос</p>
+      </div>
+      <div class="loading-state hidden" id="locs-loading">
+        <div class="portal-loader">
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+        </div>
+        <p class="loading-text">Сканируем измерения...</p>
+      </div>
+      <div class="load-more-wrap" id="locs-load-more-wrap">
+        <button class="load-more-btn hidden" id="locs-load-more">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Загрузить ещё
+        </button>
+      </div>
+    </section>
+
+    <section id="panel-episodes" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-episodes">
+
+      <div class="controls-bar" id="episodes-controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" class="search-input" id="ep-search" placeholder="Поиск эпизода..." autocomplete="off" />
+          <button class="search-clear" id="ep-search-clear" aria-label="Очистить поиск">✕</button>
+        </div>
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="filter-season" class="filter-label">Сезон</label>
+            <select class="filter-select" id="filter-season">
+              <option value="">Все</option>
+              <option value="S01">Сезон 1</option>
+              <option value="S02">Сезон 2</option>
+              <option value="S03">Сезон 3</option>
+              <option value="S04">Сезон 4</option>
+              <option value="S05">Сезон 5</option>
+            </select>
+          </div>
+          <button class="reset-btn" id="ep-reset-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            Сбросить
+          </button>
+        </div>
+        <div class="results-info" id="eps-info"></div>
+      </div>
+
+      <div class="episodes-list" id="episodes-list" role="list"></div>
+      <div class="empty-state hidden" id="eps-empty">
+        <div class="empty-icon">📺</div>
+        <p class="empty-title">Эпизоды не найдены</p>
+        <p class="empty-sub">Попробуйте другой поисковый запрос</p>
+      </div>
+      <div class="loading-state hidden" id="eps-loading">
+        <div class="portal-loader">
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+          <div class="loader-ring"></div>
+        </div>
+        <p class="loading-text">Переключаем канал...</p>
+      </div>
+      <div class="load-more-wrap" id="eps-load-more-wrap">
+        <button class="load-more-btn hidden" id="eps-load-more">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          Загрузить ещё
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay hidden" id="char-modal" role="dialog" aria-modal="true" aria-labelledby="modal-char-name">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-content" id="modal-content">
+      </div>
+    </div>
+  </div>
+  <button class="back-to-top" id="back-to-top" aria-label="Наверх">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- ====== EPISODE MODAL ====== -->
+  <div class="modal-overlay hidden" id="ep-modal" role="dialog" aria-modal="true" aria-labelledby="ep-modal-name">
+    <div class="modal-box ep-modal-box" id="ep-modal-box">
+      <button class="modal-close" id="ep-modal-close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-content" id="ep-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
